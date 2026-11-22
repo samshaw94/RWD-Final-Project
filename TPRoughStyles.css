@@ -175,10 +175,19 @@ nav a:hover, .text-link:hover {
   background: white;
   box-shadow: 0 5px 20px #38231a0c;
   color: darkred;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  align-self: center;
 }
 
-.historyContent {
+.historyinfo {
+  justify-content: center;
+}
+.historyContent  {
   color: rgb(138, 3, 3);
+  text-align: center;
+
 }
 
 footer {
@@ -215,6 +224,12 @@ footer {
 
 .home-link{
   color: red;
+}
+
+.topic-panel .historyContent p {
+  max-width: 900px;
+  margin: 0 auto 1rem;
+  text-align: center;
 }
 
 @media (max-width: 700px) {
