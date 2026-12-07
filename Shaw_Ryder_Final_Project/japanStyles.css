@@ -262,21 +262,175 @@ footer {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 /* Make the carousel slide vertically instead of horizontally */
 .vertical-carousel .carousel-item {
   transition: transform 0.6s ease-in-out;
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  
 }
 
 .vertical-carousel .carousel-item-next:not(.carousel-item-start),
 .vertical-carousel .active.carousel-item-end {
   transform: translateY(100%);
+  position: sticky;
 }
 
 .vertical-carousel .carousel-item-prev:not(.carousel-item-end),
 .vertical-carousel .active.carousel-item-start {
   transform: translateY(-100%);
+  position: sticky;
+}
+/*for the iframe map, I have done this on another page I created for locating things on University of Western Ontario campus*/
+.culture-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr) minmax(260px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  gap: 32px;
+}
+
+.map-panel {
+  position: sticky;
+  top: 1rem;
+}
+
+.map-container {
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.travel-links {
+  padding-left: 1.25rem;
+}
+
+.travel-links li {
+  margin: 0.75rem 0;
+}
+
+.travel-links a {
+  color: #9f3835;
+}
+.blossom-border {
+  position: fixed;
+  inset: 8px;
+  z-index: 1000;
+  border: 8px dotted #e9a8bb;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.blossom {
+  position: absolute;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.top-left {
+  top: -12px;
+  left: -12px;
+}
+
+.top-right {
+  top: -12px;
+  right: -12px;
+}
+
+.bottom-left {
+  bottom: -12px;
+  left: -12px;
+}
+
+.bottom-right {
+  right: -12px;
+  bottom: -12px;
+}
+.culture-page {
+  max-width: 1250px;
+}
+.culture-media {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.culture-content {
+  min-width: 0;
+}
+
+.culture-sidebar {
+  max-width: none;
+}
+
+
+@media (max-width: 900px) {
+  .culture-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .vertical-carousel {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .blossom-border {
+    inset: 5px;
+    border-width: 5px;
+  }
+
+  .blossom {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .culture-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-panel {
+    position: static;
+  }
+
+  .map-container {
+    height: 400px;
+  }
+}
+.culture-sidebar {
+  background-color: #f9f7f2; /* Warm off-white / washi paper tone */
+  border-left: 4px solid #bc002d; /* Traditional Japanese red */
+  padding: 1.25rem;
+  border-radius: 6px;
+  max-width: 320px;
+  font-family: sans-serif;
+ 
+}
+
+.culture-sidebar h3 {
+  margin-top: 0;
+  color: #222;
+}
+
+.culture-sidebar li {
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 700px) {
@@ -411,5 +565,66 @@ footer {
     background: #fff !important;
     color: #222 !important;
     border: 2px solid #782d2c !important;
+  }
+}
+@media (min-width: 901px) {
+  #japanCarousel {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  #japanCarousel {
+    position: static;
+    top: auto;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .culture-sidebar li,
+  .culture-sidebar li strong {
+    color: #b53a3a !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .culture-content > h1,
+  .culture-content > .lead,
+  .map-panel #map-heading {
+    color: #b53a3a !important;
+  }
+}
+@media (max-width: 600px) and (prefers-color-scheme: dark) {
+  .row g-4, h3 {
+    color: #ffb6c1 !important;
+  }
+}
+.culture-layout {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1700px;
+  margin-inline: auto;
+  grid-template-columns:
+    minmax(0, 0.75fr)
+    minmax(0, 2fr)
+    minmax(0, 0.75fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.culture-layout > *,
+.culture-content,
+.topic-panel {
+  min-width: 0;
+}
+
+.food-feature-image,
+.culture-layout img,
+.map-container iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .culture-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
